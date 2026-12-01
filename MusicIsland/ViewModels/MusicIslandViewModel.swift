@@ -40,12 +40,23 @@ class MusicIslandViewModel{
         
     }
     
-    func nextTrack() {
+    func nextTrack() async{
+        nowPlayingService.nextTrack()
+        
+        await refreshTrack()
         
     }
 
-    func previousTrack() {
-        
+    func previousTrack()async {
+        nowPlayingService.previousTrack()
+        await refreshTrack()
+    }
+    
+    
+    func refreshTrack()async{
+        fetchTrack()
+        guard let url = currentTrack?.artwork else{return}
+        await fetchArtwork(imageURL: url)
     }
     
     

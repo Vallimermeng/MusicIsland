@@ -34,7 +34,9 @@ struct MusicPlayerView: View{
                     
                 HStack(alignment: .center, spacing: 15){
                     Button {
-                        musicIslandViewModel.previousTrack()
+                        Task{
+                            await musicIslandViewModel.previousTrack()
+                        }
                     } label: {
                         Image(systemName: "backward.end.fill")
                     }
@@ -46,7 +48,9 @@ struct MusicPlayerView: View{
                     }
                     
                     Button {
-                        musicIslandViewModel.nextTrack()
+                        Task{
+                            await musicIslandViewModel.nextTrack()
+                        }
                     } label: {
                         Image(systemName: "forward.end.fill")
                     }
@@ -65,6 +69,7 @@ struct MusicPlayerView: View{
         .background(.black)
         
         .onAppear {
+            
             musicIslandViewModel.fetchTrack()
             guard let url = musicIslandViewModel.currentTrack?.artwork else{return}
             Task{

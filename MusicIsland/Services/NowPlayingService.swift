@@ -11,13 +11,19 @@ import AppKit
 
 @Observable
 class NowPlayingService{
-    var artwork: NSImage?
     
     func fetchCurrentTrack() -> Track? {
         let script = #"""
             tell application "Safari"
-                set trackInfo to do JavaScript "JSON.stringify((()=>{const m=navigator.mediaSession.metadata; return m ? {title:m.title, artist:m.artist, artwork:m.artwork.length ? m.artwork[m.artwork.length-1].src : null} : null})())" in current tab of front window
-                return trackInfo
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            set trackInfo to do JavaScript "JSON.stringify((()=>{const m=navigator.mediaSession.metadata; return m ? {title:m.title, artist:m.artist, artwork:m.artwork && m.artwork.length ? m.artwork[m.artwork.length-1].src : null} : null})())" in t
+                            return trackInfo
+                        end if
+                    end repeat
+                end repeat
+                return "null"
             end tell
             """#
 
@@ -59,8 +65,7 @@ class NowPlayingService{
         do{
             let (data, _) = try await URLSession.shared.data(from: imageURL)
             
-            artwork = NSImage(data: data)
-            return artwork
+            return NSImage(data: data)
         }
         catch{
             print(error)
@@ -69,6 +74,85 @@ class NowPlayingService{
         
     }
     
+    func nextTrack(){
+        let script = #"""
+            tell application "Safari"
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            do JavaScript "
+                                document.querySelector('[aria-label=\"Следующая песня\"]')?.click();
+                            " in t
+                            return
+                        end if
+                    end repeat
+                end repeat
+            end tell
+            """#
+        
+        var error: NSDictionary?
+        
+        guard let appleScript = NSAppleScript(source: script) else{
+            return
+        }
+        
+        let output = appleScript.executeAndReturnError(&error)
+        if let error = error{
+            print("Ошибка AppleScript: \(error)")
+            return
+        }
+        guard let jsonString = output.stringValue else {
+            return
+        }
+        
+        guard let jsonData = jsonString.data(using: .utf8) else {
+            return
+        }
+        
+        
+        
+        
+    }
+    
+    func previousTrack(){
+        let script = #"""
+            tell application "Safari"
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            do JavaScript "
+                                document.querySelector('[aria-label=\"Предыдущая песня\"]')?.click();
+                            " in t
+                            return
+                        end if
+                    end repeat
+                end repeat
+            end tell
+            """#
+        var error: NSDictionary?
+        
+        guard let appleScript = NSAppleScript(source: script) else{
+            return
+        }
+        
+        let output = appleScript.executeAndReturnError(&error)
+        if let error = error{
+            print("Ошибка AppleScript: \(error)")
+            return
+        }
+        guard let jsonString = output.stringValue else {
+            return
+        }
+        
+        guard let jsonData = jsonString.data(using: .utf8) else {
+            return
+        }
+        
+        
+        
+    }
+    
+
     
     
     

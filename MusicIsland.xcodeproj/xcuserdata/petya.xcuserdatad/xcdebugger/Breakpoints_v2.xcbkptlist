@@ -14,8 +14,8 @@
             filePath = "MusicIsland/Services/NowPlayingService.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "48"
-            endingLineNumber = "48"
+            startingLineNumber = "54"
+            endingLineNumber = "54"
             landmarkName = "fetchCurrentTrack()"
             landmarkType = "7">
          </BreakpointContent>
