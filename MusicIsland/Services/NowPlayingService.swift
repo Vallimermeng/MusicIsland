@@ -90,28 +90,7 @@ class NowPlayingService{
             end tell
             """#
         
-        var error: NSDictionary?
-        
-        guard let appleScript = NSAppleScript(source: script) else{
-            return
-        }
-        
-        let output = appleScript.executeAndReturnError(&error)
-        if let error = error{
-            print("Ошибка AppleScript: \(error)")
-            return
-        }
-        guard let jsonString = output.stringValue else {
-            return
-        }
-        
-        guard let jsonData = jsonString.data(using: .utf8) else {
-            return
-        }
-        
-        
-        
-        
+        executeString(script: script)
     }
     
     func previousTrack(){
@@ -129,30 +108,25 @@ class NowPlayingService{
                 end repeat
             end tell
             """#
+        
+        executeString(script: script)
+    }
+    
+    
+    private func executeString(script: String){
         var error: NSDictionary?
         
         guard let appleScript = NSAppleScript(source: script) else{
             return
         }
         
-        let output = appleScript.executeAndReturnError(&error)
+        appleScript.executeAndReturnError(&error)
         if let error = error{
             print("Ошибка AppleScript: \(error)")
             return
         }
-        guard let jsonString = output.stringValue else {
-            return
-        }
-        
-        guard let jsonData = jsonString.data(using: .utf8) else {
-            return
-        }
-        
-        
         
     }
-    
-
     
     
     

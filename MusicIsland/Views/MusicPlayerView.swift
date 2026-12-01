@@ -66,7 +66,7 @@ struct MusicPlayerView: View{
         }
         .padding()
         .foregroundStyle(.white)
-        .background(.black)
+        
         
         .onAppear {
             
