@@ -16,7 +16,6 @@ struct ContentView: View {
             
             MusicPlayerView(musicIslandViewModel: musicIslandViewModel)
             
-            
         }
         .onAppear(){
             let service = NowPlayingService()
