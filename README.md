@@ -10,6 +10,9 @@
 ![Компактный вид MusicIsland](Screenshots/compact.png)
 
 
+
+
+
 Раскрытый вид
 ![Раскрытый вид MusicIsland](Screenshots/expanded.png)
 
