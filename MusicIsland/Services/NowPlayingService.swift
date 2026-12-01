@@ -11,10 +11,6 @@ import AppKit
 
 @Observable
 class NowPlayingService{
-    var title = ""
-    var artist = ""
-
-    var artworkURL: URL?
     var artwork: NSImage?
     
     func fetchCurrentTrack() -> Track? {
@@ -50,9 +46,6 @@ class NowPlayingService{
         do {
             let track = try JSONDecoder().decode(Track.self, from: jsonData)
 
-            title = track.title
-            artist = track.artist
-            artworkURL = track.artwork
 
             return track
         } catch {
@@ -61,6 +54,20 @@ class NowPlayingService{
         }
     }
     
+    
+    func fetchImage(imageURL: URL)async -> NSImage?{
+        do{
+            let (data, _) = try await URLSession.shared.data(from: imageURL)
+            
+            artwork = NSImage(data: data)
+            return artwork
+        }
+        catch{
+            print(error)
+            return nil
+        }
+        
+    }
     
     
     

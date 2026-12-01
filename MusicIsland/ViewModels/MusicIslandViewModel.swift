@@ -12,11 +12,23 @@ import Observation
 class MusicIslandViewModel{
     var isExpanded: Bool = false
     var isPlaying: Bool = false
-    var currentTrack = ""
-        var currentArtist = ""
-        var artwork: NSImage?
+    var currentTrack: Track?
+    var artwork: NSImage?
 
-        private let nowPlayingService = NowPlayingService()
+    private let nowPlayingService = NowPlayingService()
+    
+    func fetchTrack(){
+        
+        guard let service = nowPlayingService.fetchCurrentTrack() else{return }
+        
+        currentTrack = service
+        
+    }
+    
+    func fetchArtwork(imageURL: URL) async{
+        let image = await nowPlayingService.fetchImage(imageURL: imageURL)
+        artwork = image
+    }
     
     func toggleExpanded() {
         isExpanded.toggle()

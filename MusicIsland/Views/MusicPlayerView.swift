@@ -9,24 +9,27 @@ import SwiftUI
 
 struct MusicPlayerView: View{
     @Bindable var musicIslandViewModel: MusicIslandViewModel
+    
     var body: some View{
         HStack(spacing: 15){
-//            if let artwork = musicIslandViewModel.artwork {
-//                Image(nsImage: artwork)
-//                    .resizable()
-//                    .scaledToFill()
-//                    .frame(width: 55, height: 55)
-//                    .clipShape(RoundedRectangle(cornerRadius: 8))
-//            } else {
-//                Image(systemName: "music.note")
-//                    .resizable()
-//                    .scaledToFit()
-//                    .frame(width: 55, height: 55)
-//            }
             
+            if let artwork = musicIslandViewModel.artwork{
+                Image(nsImage: artwork)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 55, height: 55)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }else{
+                Image(systemName: "music.note")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 55, height: 55)
+            }
+            
+
             VStack(alignment: .leading, spacing: 8){
-                Text(musicIslandViewModel.currentTrack)
-                Text(musicIslandViewModel.currentArtist)
+                Text(musicIslandViewModel.currentTrack?.title ?? "Не обнаружен трек")
+                Text(musicIslandViewModel.currentTrack?.artist ?? "Не обнаружен исполнитель")
                     
                     
                 HStack(alignment: .center, spacing: 15){
@@ -62,12 +65,16 @@ struct MusicPlayerView: View{
         .background(.black)
         
         .onAppear {
-          
+            musicIslandViewModel.fetchTrack()
+            guard let url = musicIslandViewModel.currentTrack?.artwork else{return}
+            Task{
+                await musicIslandViewModel.fetchArtwork(imageURL: url)
+            }
             
         }
-        .onDisappear {
-            
-        }
+//        .onDisappear {
+//            
+//        }
     }
 }
 
