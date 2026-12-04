@@ -8,6 +8,7 @@
 import SwiftUI
 import Observation
 
+@MainActor
 @Observable
 class MusicIslandViewModel{
     var isExpanded: Bool = false
@@ -18,11 +19,16 @@ class MusicIslandViewModel{
 
     private let nowPlayingService = NowPlayingService()
     
-    func fetchTrack(){
+    func fetchTrack()async{
+        let service = nowPlayingService
+        let track = await withCheckedContinuation{ (continuation: CheckedContinuation<Track?, Never>) in
+            DispatchQueue.global().async{
+                let result = service.fetchCurrentTrack()
+                continuation.resume(returning: result)
+            }
+        }
         
-        guard let service = nowPlayingService.fetchCurrentTrack() else{return }
-        
-        currentTrack = service
+        currentTrack = track
         
     }
     
@@ -36,43 +42,66 @@ class MusicIslandViewModel{
 
     }
     
-    func togglePlaying() async{
-        if isPlaying{
+    func togglePlaying() async {
+        if isPlaying {
             await stopTrack()
             isPlaying = false
-        }else{
+        } else {
             await resumeTrack()
             isPlaying = true
         }
-        
     }
     
     func nextTrack() async{
-        nowPlayingService.nextTrack()
+        let service = nowPlayingService
+        await withCheckedContinuation {(continuation: CheckedContinuation<Void, Never>) in
+
+            DispatchQueue.global().async {
+                service.nextTrack()
+                continuation.resume()
+            }
+        }
+        
         await refreshTrack()
         
     }
 
     func previousTrack()async {
-        nowPlayingService.previousTrack()
+        let service = nowPlayingService
+        await withCheckedContinuation{(continuation: CheckedContinuation<Void, Never>) in
+            DispatchQueue.global().async{
+                service.previousTrack()
+                continuation.resume()
+            }
+            
+        }
         await refreshTrack()
     }
     
     func stopTrack() async{
         nowPlayingService.stopTrack()
-        await refreshTrack()
+        
     }
     
     func resumeTrack() async{
         nowPlayingService.resumeTrack()
-        await refreshTrack()
+        
     }
     
     func refreshTrack()async{
-        fetchTrack()
-        guard let url = currentTrack?.artwork else{return}
-        await fetchArtwork(imageURL: url)
+        if isExpanded{
+            try? await Task.sleep(for: .milliseconds(500))
+            await fetchTrack()
+            guard let url = currentTrack?.artwork else{return}
+            
+            await fetchArtwork(imageURL: url)
+        }else{
+            await fetchTrack()
+        }
     }
+    
+    
+    
     
     
     

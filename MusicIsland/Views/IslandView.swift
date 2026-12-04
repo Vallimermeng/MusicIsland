@@ -20,12 +20,13 @@ struct IslandView: View{
             }else{
                 Image(systemName: "music.note")
                     .foregroundStyle(.pink)
+                
                 Text(musicIslandViewModel.currentTrack?.title ?? "")
                     .font(.caption)
                     .lineLimit(1)
                 
-                    
-                    
+                
+                
             }
             
         }

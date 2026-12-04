@@ -9,8 +9,8 @@ import Observation
 import Foundation
 import AppKit
 
-@Observable
-class NowPlayingService{
+
+nonisolated class NowPlayingService{
     
     func fetchCurrentTrack() -> Track? {
         let script = #"""
@@ -163,6 +163,8 @@ class NowPlayingService{
         }
         
     }
+    
+    
     
     
     

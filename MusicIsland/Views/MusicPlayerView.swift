@@ -51,8 +51,10 @@ struct MusicPlayerView: View{
                     
                     Button {
                         Task{
+                            
                             await musicIslandViewModel.nextTrack()
                         }
+                        
                     } label: {
                         Image(systemName: "forward.end.fill")
                     }
@@ -71,11 +73,19 @@ struct MusicPlayerView: View{
         
         
         .onAppear {
-            
-            musicIslandViewModel.fetchTrack()
-            guard let url = musicIslandViewModel.currentTrack?.artwork else{return}
+//            Task{
+//                await musicIslandViewModel.fetchTrack()
+//            }
+//            guard let url = musicIslandViewModel.currentTrack?.artwork else{return}
+//            Task{
+//                await musicIslandViewModel.fetchArtwork(imageURL: url)
+//            }
             Task{
-                await musicIslandViewModel.fetchArtwork(imageURL: url)
+                while !Task.isCancelled{
+                    await musicIslandViewModel.refreshTrack()
+                    
+                    try? await Task.sleep(for: .seconds(2))
+                }
             }
             
         }
