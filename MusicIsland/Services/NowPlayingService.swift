@@ -112,6 +112,42 @@ class NowPlayingService{
         executeString(script: script)
     }
     
+    func stopTrack(){
+        let script = #"""
+            tell application "Safari"
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            do JavaScript "
+                                document.querySelector('[aria-label=\"Пауза\"]')?.click();
+                            " in t
+                            return
+                        end if
+                    end repeat
+                end repeat
+            end tell
+            """#
+        
+        executeString(script: script)
+    }
+    
+    func resumeTrack(){
+        let script = #"""
+            tell application "Safari"
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            do JavaScript "document.querySelector('button.VibePlayerControls_playButton__vnoer')?.click();" in t
+                            return
+                        end if
+                    end repeat
+                end repeat
+            end tell
+            """#
+        
+        executeString(script: script)
+    }
+    
     
     private func executeString(script: String){
         var error: NSDictionary?

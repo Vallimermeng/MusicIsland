@@ -42,7 +42,9 @@ struct MusicPlayerView: View{
                     }
                     
                     Button{
-                        musicIslandViewModel.togglePlaying()
+                        Task{
+                            await musicIslandViewModel.togglePlaying()
+                        }
                     }label:{
                         Image(systemName: musicIslandViewModel.isPlaying ? "pause.fill" : "play.fill")
                     }
