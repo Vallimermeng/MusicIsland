@@ -88,6 +88,17 @@ class MusicIslandViewModel{
         
     }
     
+    func addToFavorites() async {
+        let service = nowPlayingService
+
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            DispatchQueue.global().async {
+                service.addToFavorites()
+                continuation.resume()
+            }
+        }
+    }
+    
     func refreshTrack()async{
         if isExpanded{
             try? await Task.sleep(for: .milliseconds(500))

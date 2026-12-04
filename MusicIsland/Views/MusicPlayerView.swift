@@ -58,6 +58,16 @@ struct MusicPlayerView: View{
                     } label: {
                         Image(systemName: "forward.end.fill")
                     }
+                    
+                    
+                    Button{
+                        Task{
+                            await musicIslandViewModel.addToFavorites()
+                        }
+                    }label:{
+                        Image(systemName: "star")
+                    }
+                    
                 }
                 
             }

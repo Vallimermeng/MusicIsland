@@ -148,6 +148,25 @@ nonisolated class NowPlayingService{
         executeString(script: script)
     }
     
+    func addToFavorites() {
+        let script = #"""
+            tell application "Safari"
+                repeat with w in windows
+                    repeat with t in tabs of w
+                        if (URL of t) contains "music.yandex.ru" then
+                            do JavaScript "
+                                document.querySelector('button[aria-label=\"Нравится\"]')?.click();
+                            " in t
+                            return
+                        end if
+                    end repeat
+                end repeat
+            end tell
+            """#
+
+        executeString(script: script)
+    }
+    
     
     private func executeString(script: String){
         var error: NSDictionary?
