@@ -99,6 +99,6 @@ struct MusicPlayerView: View{
     }
 }
 
-#Preview {
-    MusicPlayerView(musicIslandViewModel: MusicIslandViewModel())
-}
+//#Preview {
+//    MusicPlayerView(musicIslandViewModel: MusicIslandViewModel(service: Now))
+//}

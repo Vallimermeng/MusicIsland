@@ -81,66 +81,15 @@ nonisolated class NowPlayingService{
     }
     
     func nextTrack()async{
-        let script = #"""
-            tell application "Safari"
-                repeat with w in windows
-                    repeat with t in tabs of w
-                        if (URL of t) contains "music.yandex.ru" then
-                            do JavaScript "
-                                document.querySelector('[aria-label=\"Следующая песня\"]')?.click();
-                            " in t
-                            return
-                        end if
-                    end repeat
-                end repeat
-            end tell
-            """#
-        
-        await runOffMain{
-            self.executeString(script: script)
-        }
+        await performAction(element: "Следующая песня")
     }
     
     func previousTrack()async{
-        let script = #"""
-            tell application "Safari"
-                repeat with w in windows
-                    repeat with t in tabs of w
-                        if (URL of t) contains "music.yandex.ru" then
-                            do JavaScript "
-                                document.querySelector('[aria-label=\"Предыдущая песня\"]')?.click();
-                            " in t
-                            return
-                        end if
-                    end repeat
-                end repeat
-            end tell
-            """#
-        
-        await runOffMain{
-            self.executeString(script: script)
-        }
+        await performAction(element: "Предыдущая песня")
     }
     
     func stopTrack()async {
-        let script = #"""
-            tell application "Safari"
-                repeat with w in windows
-                    repeat with t in tabs of w
-                        if (URL of t) contains "music.yandex.ru" then
-                            do JavaScript "
-                                document.querySelector('[aria-label=\"Пауза\"]')?.click();
-                            " in t
-                            return
-                        end if
-                    end repeat
-                end repeat
-            end tell
-            """#
-        
-        await runOffMain{
-            self.executeString(script: script)
-        }
+        await performAction(element: "Пауза")
     }
     
     func resumeTrack()async {
@@ -163,24 +112,7 @@ nonisolated class NowPlayingService{
     }
     
     func addToFavorites()async {
-        let script = #"""
-            tell application "Safari"
-                repeat with w in windows
-                    repeat with t in tabs of w
-                        if (URL of t) contains "music.yandex.ru" then
-                            do JavaScript "
-                                document.querySelector('button[aria-label=\"Нравится\"]')?.click();
-                            " in t
-                            return
-                        end if
-                    end repeat
-                end repeat
-            end tell
-            """#
-
-        await runOffMain{
-            self.executeString(script: script)
-        }
+        await performAction(element: "Нравится")
     }
     
     
@@ -199,13 +131,36 @@ nonisolated class NowPlayingService{
         
     }
     
+    private func performAction(element: String) async{
+        let script = scriptBuilder(element: element)
+        await runOffMain{
+            self.executeString(script: script)
+        }
+        
+    }
+    
+    private func scriptBuilder(element: String) -> String{
+        let script = #"""
+                tell application "Safari"
+                    repeat with w in windows
+                        repeat with t in tabs of w
+                            if (URL of t) contains "music.yandex.ru" then
+                                do JavaScript "document.querySelector('button[aria-label=\"\#(element)\"]')?.click();" in t
+                                return
+                            end if
+                        end repeat
+                    end repeat
+                end tell
+                """#
+        return script
+    }
+    
     private func runOffMain<T>(_ work: @escaping () -> T) async -> T{
         await withCheckedContinuation { continuation in
             DispatchQueue.global().async {
                 continuation.resume(returning: work())
             }
         }
-        
     }
     
     

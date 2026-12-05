@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var musicIslandViewModel = MusicIslandViewModel()
+    @State private var musicIslandViewModel = MusicIslandViewModel(service: NowPlayingService())
     
     var body: some View {
         

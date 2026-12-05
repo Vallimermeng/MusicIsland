@@ -16,8 +16,13 @@ class MusicIslandViewModel{
     
     var currentTrack: Track?
     var artwork: NSImage?
+    var loadedArtworkURL: URL?
 
-    private let nowPlayingService = NowPlayingService()
+    private let nowPlayingService: NowPlayingService
+    
+    init(service: NowPlayingService){
+        nowPlayingService = service
+    }
     
     func fetchTrack()async{
 
@@ -70,18 +75,20 @@ class MusicIslandViewModel{
     func refreshTrack()async{
         if isExpanded{
             try? await Task.sleep(for: .milliseconds(500))
+            
             await fetchTrack()
             guard let url = currentTrack?.artwork else{return}
             
+            if url == loadedArtworkURL{
+                return
+            }
+            
             await fetchArtwork(imageURL: url)
+            loadedArtworkURL = url
         }else{
             await fetchTrack()
         }
     }
-    
-    
-    
-    
     
     
     
