@@ -16,7 +16,6 @@ struct IslandView: View{
             
             if musicIslandViewModel.isExpanded{
                 MusicPlayerView(musicIslandViewModel: musicIslandViewModel)
-                   
             }else{
                 Image(systemName: "music.note")
                     .foregroundStyle(.pink)
@@ -24,11 +23,7 @@ struct IslandView: View{
                 Text(musicIslandViewModel.currentTrack?.title ?? "")
                     .font(.caption)
                     .lineLimit(1)
-                
-                
-                
             }
-            
         }
         .frame(width: musicIslandViewModel.isExpanded ? 360 : 180,
                height: musicIslandViewModel.isExpanded ? 105 : 34)

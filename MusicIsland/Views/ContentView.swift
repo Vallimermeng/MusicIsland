@@ -14,26 +14,19 @@ struct ContentView: View {
         
         IslandView(musicIslandViewModel: musicIslandViewModel)
             .frame(width: 380, height: 120, alignment: .top)
-        
-        
-        
-            .onAppear(){
-                let service = NowPlayingService()
-                
-                if let track = service.fetchCurrentTrack() {
-                    print("Название: \(track.title)")
-                    print("Исполнитель: \(track.artist)")
-                    print("Обложка: \(String(describing: track.artwork))")
-                } else {
-                    print("Не удалось получить трек")
-                }
-                
-                
-            }
-        
+
+//            .onAppear(){
+//                let service = NowPlayingService()
+//                
+//                if let track = service.fetchCurrentTrack() {
+//                    print("Название: \(track.title)")
+//                    print("Исполнитель: \(track.artist)")
+//                    print("Обложка: \(String(describing: track.artwork))")
+//                } else {
+//                    print("Не удалось получить трек")
+//                }
+//            }
     }
-
-
 }
 
 #Preview {

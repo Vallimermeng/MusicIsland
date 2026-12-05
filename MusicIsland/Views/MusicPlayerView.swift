@@ -26,11 +26,9 @@ struct MusicPlayerView: View{
                     .frame(width: 55, height: 55)
             }
             
-
             VStack(alignment: .leading, spacing: 8){
                 Text(musicIslandViewModel.currentTrack?.title ?? "Не обнаружен трек")
                 Text(musicIslandViewModel.currentTrack?.artist ?? "Не обнаружен исполнитель")
-                    
                     
                 HStack(alignment: .center, spacing: 15){
                     Button {
@@ -51,14 +49,12 @@ struct MusicPlayerView: View{
                     
                     Button {
                         Task{
-                            
                             await musicIslandViewModel.nextTrack()
                         }
                         
                     } label: {
                         Image(systemName: "forward.end.fill")
                     }
-                    
                     
                     Button{
                         Task{
@@ -80,8 +76,6 @@ struct MusicPlayerView: View{
         }
         .padding()
         .foregroundStyle(.white)
-        
-        
         .onAppear {
 //            Task{
 //                await musicIslandViewModel.fetchTrack()

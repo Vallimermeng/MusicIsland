@@ -20,16 +20,9 @@ class MusicIslandViewModel{
     private let nowPlayingService = NowPlayingService()
     
     func fetchTrack()async{
-        let service = nowPlayingService
-        let track = await withCheckedContinuation{ (continuation: CheckedContinuation<Track?, Never>) in
-            DispatchQueue.global().async{
-                let result = service.fetchCurrentTrack()
-                continuation.resume(returning: result)
-            }
-        }
-        
+
+        let track = await nowPlayingService.fetchCurrentTrack()
         currentTrack = track
-        
     }
     
     func fetchArtwork(imageURL: URL) async{
@@ -39,7 +32,6 @@ class MusicIslandViewModel{
     
     func toggleExpanded() {
         isExpanded.toggle()
-
     }
     
     func togglePlaying() async {
@@ -53,50 +45,26 @@ class MusicIslandViewModel{
     }
     
     func nextTrack() async{
-        let service = nowPlayingService
-        await withCheckedContinuation {(continuation: CheckedContinuation<Void, Never>) in
-
-            DispatchQueue.global().async {
-                service.nextTrack()
-                continuation.resume()
-            }
-        }
-        
+        await nowPlayingService.nextTrack()
         await refreshTrack()
         
     }
 
     func previousTrack()async {
-        let service = nowPlayingService
-        await withCheckedContinuation{(continuation: CheckedContinuation<Void, Never>) in
-            DispatchQueue.global().async{
-                service.previousTrack()
-                continuation.resume()
-            }
-            
-        }
+        await nowPlayingService.previousTrack()
         await refreshTrack()
     }
     
     func stopTrack() async{
-        nowPlayingService.stopTrack()
-        
+        await nowPlayingService.stopTrack()
     }
     
     func resumeTrack() async{
-        nowPlayingService.resumeTrack()
-        
+        await nowPlayingService.resumeTrack()
     }
     
     func addToFavorites() async {
-        let service = nowPlayingService
-
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            DispatchQueue.global().async {
-                service.addToFavorites()
-                continuation.resume()
-            }
-        }
+        await nowPlayingService.addToFavorites()
     }
     
     func refreshTrack()async{

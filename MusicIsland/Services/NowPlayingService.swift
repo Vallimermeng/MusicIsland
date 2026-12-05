@@ -12,7 +12,13 @@ import AppKit
 
 nonisolated class NowPlayingService{
     
-    func fetchCurrentTrack() -> Track? {
+    func fetchCurrentTrack() async -> Track?{
+        await runOffMain{
+            self.fetchCurrentTrackSync()
+        }
+    }
+    
+    private func fetchCurrentTrackSync() -> Track? {
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -26,7 +32,7 @@ nonisolated class NowPlayingService{
                 return "null"
             end tell
             """#
-
+        
         var error: NSDictionary?
 
         guard let appleScript = NSAppleScript(source: script) else {
@@ -74,7 +80,7 @@ nonisolated class NowPlayingService{
         
     }
     
-    func nextTrack(){
+    func nextTrack()async{
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -90,10 +96,12 @@ nonisolated class NowPlayingService{
             end tell
             """#
         
-        executeString(script: script)
+        await runOffMain{
+            self.executeString(script: script)
+        }
     }
     
-    func previousTrack(){
+    func previousTrack()async{
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -109,10 +117,12 @@ nonisolated class NowPlayingService{
             end tell
             """#
         
-        executeString(script: script)
+        await runOffMain{
+            self.executeString(script: script)
+        }
     }
     
-    func stopTrack(){
+    func stopTrack()async {
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -128,10 +138,12 @@ nonisolated class NowPlayingService{
             end tell
             """#
         
-        executeString(script: script)
+        await runOffMain{
+            self.executeString(script: script)
+        }
     }
     
-    func resumeTrack(){
+    func resumeTrack()async {
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -145,10 +157,12 @@ nonisolated class NowPlayingService{
             end tell
             """#
         
-        executeString(script: script)
+        await runOffMain{
+            self.executeString(script: script)
+        }
     }
     
-    func addToFavorites() {
+    func addToFavorites()async {
         let script = #"""
             tell application "Safari"
                 repeat with w in windows
@@ -164,7 +178,9 @@ nonisolated class NowPlayingService{
             end tell
             """#
 
-        executeString(script: script)
+        await runOffMain{
+            self.executeString(script: script)
+        }
     }
     
     
@@ -179,6 +195,15 @@ nonisolated class NowPlayingService{
         if let error = error{
             print("Ошибка AppleScript: \(error)")
             return
+        }
+        
+    }
+    
+    private func runOffMain<T>(_ work: @escaping () -> T) async -> T{
+        await withCheckedContinuation { continuation in
+            DispatchQueue.global().async {
+                continuation.resume(returning: work())
+            }
         }
         
     }
